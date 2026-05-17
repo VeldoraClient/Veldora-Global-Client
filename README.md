@@ -1,56 +1,228 @@
-<div align="center">
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veldora Aim Training</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-# 🎯 VELDORA GLOBAL CLIENT
-**Yeni Nesil, Sıfır Gecikmeli ve Hile Korumalı E-Spor Aim Antrenman Platformu**
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #060b14 0%, #0a1120 100%);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
 
-[![Version](https://img.shields.io/badge/Version-v12.9_PURE_ELITE-00e5ff?style=for-the-badge&logo=appveyor)](#)
-[![Platform](https://img.shields.io/badge/Platform-Windows_10%2F11-blue?style=for-the-badge&logo=windows)](#)
-[![Anti-Cheat](https://img.shields.io/badge/Protection-V--GUARD_ENTERPRISE-00ff00?style=for-the-badge&logo=shield)](#)
-[![Status](https://img.shields.io/badge/Status-ONLINE-success?style=for-the-badge)](#)
+        /* Ana Kart (Dashboard Box) */
+        .main-card {
+            background: rgba(15, 20, 30, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 24px;
+            width: 900px;
+            padding: 50px;
+            box-sizing: border-box;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+        }
 
-*CS2 ve rekabetçi FPS oyunlarında sınırları aşmak isteyen profesyonel operatörler için Loffy tarafından geliştirilmiştir.*
+        /* Sol Üst Etiket */
+        .badge {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 6px 14px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #a1a1aa;
+            margin-bottom: 40px;
+        }
 
-</div>
+        .badge-dot {
+            width: 6px;
+            height: 6px;
+            background: #60a5fa;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #60a5fa;
+        }
 
----
+        /* Başlıklar */
+        .title-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
 
-## 🚀 Platform Hakkında
+        .title-section h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+            letter-spacing: -1px;
+        }
 
-Veldora, geleneksel ve hantal aim antrenman programlarının aksine, doğrudan donanım ivmelendirmesi (GPU Force) kullanarak **sıfır FPS drop** mantığıyla çalışan elit bir masaüstü istemcisidir. Saf bilek gücüne ve gerçek istatistiklere inanırız. Simülasyon yok, sahte veri yok. Sadece sen ve yeteneğin var.
+        .title-section h1 span {
+            color: #7dd3fc;
+        }
 
-## ⚡ Temel Özellikler
+        .title-section p {
+            color: #9ca3af;
+            font-size: 15px;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+        }
 
-- 🛡️ **V-GUARD Enterprise Anti-Cheat:** Hafıza enjeksiyonlarını (Memory Injection), üçüncü parti makroları ve spoofer yazılımlarını anında bloklayan, kapatılamaz çekirdek koruma sistemi.
-- 🎮 **GPU Force Engine:** Tarayıcı sınırlarını kaldıran, doğrudan ekran kartına yüklenerek 0ms gecikme ve kusursuz akıcılık sağlayan özel Electron.js altyapısı.
-- 🎧 **3D Audio Sense (PRO):** Görselliğin iptal edildiği, 6 kutu arasından sadece sesin yönünü bularak refleks geliştirilen, hata yapıldığında ceza puanı kesilen elit sinerji laboratuvarı.
-- 📊 **Gerçek Veri Analizi:** Gelişmiş "Komuta Merkezi" paneli ile anlık isabet oranı, 1v1 Arena kazanma yüzdesi ve günlük E-Spor sözleşmeleri.
-- 🪟 **Glassmorphism UI:** Göz yormayan, siberpunk esintili, modern "Buzlu Cam" arayüz tasarımı ve tamamen özelleştirilebilir nişangah (Crosshair) paleti.
+        /* Butonlar */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 60px;
+        }
 
----
+        .btn {
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
 
-## 📥 Kurulum (Tek Tıkla Başla)
+        .btn-primary {
+            background: rgba(37, 99, 235, 0.2);
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            color: #ffffff;
+            box-shadow: 0 0 20px rgba(37, 99, 235, 0.15);
+        }
 
-Veldora'yı bilgisayarınıza kurmak ve antrenmanlara başlamak saniyeler sürer. Hiçbir ek programa veya ayara ihtiyacınız yoktur.
+        .btn-primary:hover {
+            background: rgba(37, 99, 235, 0.3);
+            border-color: rgba(59, 130, 246, 0.6);
+        }
 
-1. Sağ taraftaki **[Releases](#)** sekmesine gidin.
-2. En güncel sürüm olan **`Veldora_Setup_v12.9.0.exe`** dosyasını indirin.
-3. Dosyayı çalıştırın. Kurulum otomatik olarak tamamlanacak ve Veldora masaüstünüze kısayol olarak eklenecektir.
-4. Operatör ID'nizi girin ve E-Spor arenasına adım atın!
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
 
----
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
 
-## ⚔️ Veldora PRO Nedir?
+        /* Alt Kartlar */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
 
-Veldora standart operatörlere tamamen ücretsiz ve açıktır. Ancak sınırları zorlamak isteyenler için **Veldora PRO** kilitli laboratuvar kapılarını açar:
-* **Reflex Frenzy:** 250ms içinde kaybolan aşırı hızlı hedefler.
-* **Ghost Tracking:** Takip sırasında anlık olarak görünmez olan hedefler.
-* **Multi-Kill:** Ekranda aynı anda 6 hedefin belirdiği kaos ortamı.
+        .feature-card {
+            background: rgba(255, 255, 255, 0.015);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 24px;
+            transition: 0.3s;
+        }
 
-> *Veldora PRO lisans temini ve E-Spor Akademisi kayıtları için yetkili Discord sunucumuz üzerinden bizimle iletişime geçin.*
+        .feature-card:hover {
+            background: rgba(255, 255, 255, 0.03);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
 
----
+        .icon-box {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
 
-<div align="center">
-  <p><b>Geliştirici & CEO:</b> Loffy | <b>Şirket:</b> Veldora Global E-Sports</p>
-  <p><i>"Biz sadece bir aim trainer değiliz, biz hilenin olmadığı profesyonel bir gelişim platformuyuz."</i></p>
-</div>
+        .card-1 .icon-box { background: rgba(56, 189, 248, 0.1); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.2); }
+        .card-2 .icon-box { background: rgba(74, 222, 128, 0.1); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.2); }
+        .card-3 .icon-box { background: rgba(167, 139, 250, 0.1); color: #a78bfa; border: 1px solid rgba(167, 139, 250, 0.2); }
+
+        .feature-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0 0 4px 0;
+        }
+
+        .feature-card h4 {
+            font-size: 13px;
+            font-weight: 500;
+            color: #9ca3af;
+            margin: 0 0 12px 0;
+        }
+
+        .feature-card p {
+            font-size: 13px;
+            color: #6b7280;
+            line-height: 1.5;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-card">
+        
+        <div class="badge">
+            <div class="badge-dot"></div>
+            Veldora
+        </div>
+
+        <div class="title-section">
+            <h1>Veldora<br><span>İndirme Merkezi</span></h1>
+            <p>Aim modüllerine, ücretsiz indirmelere ve Discord destek hattına en temiz başlangıç noktası. Antrenmanını elinin altında, hızlı ve kolay erişilebilir tutmak için tasarlandı.</p>
+        </div>
+
+        <div class="btn-group">
+            <a href="BURAYA_INDİRME_LİNKİNİ_YAPIŞTIR" class="btn btn-primary" download>Ücretsiz İndir ↓</a>
+            <a href="#" class="btn btn-secondary">Discord'a Katıl ↗</a>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card card-1">
+                <div class="icon-box">⚡</div>
+                <h3>Hızlı</h3>
+                <h4>Akıcı Erişim</h4>
+                <p>Menüler arasında kaybolmadan antrenman alanlarına doğrudan ve hızlıca ulaşın.</p>
+            </div>
+
+            <div class="feature-card card-2">
+                <div class="icon-box">🛡️</div>
+                <h3>Ücretsiz</h3>
+                <h4>Başlangıç Sürümü</h4>
+                <p>Temel aim deneyimini ve platformun akıcılığını ücretsiz sürümle test edin.</p>
+            </div>
+
+            <div class="feature-card card-3">
+                <div class="icon-box">💬</div>
+                <h3>Discord</h3>
+                <h4>Destek Merkezi</h4>
+                <p>Güncellemeler, PRO lisansları ve aim yardımı için topluluk kanalımıza katılın.</p>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
