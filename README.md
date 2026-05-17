@@ -195,7 +195,8 @@
         </div>
 
         <div class="btn-group">
-            <a href="BURAYA_INDİRME_LİNKİNİ_YAPIŞTIR" class="btn btn-primary" download>Ücretsiz İndir ↓</a>
+            <a href="https://dosya.co/r3vz30y2bucf/VeldoraSetup.rar.html
+            " class="btn btn-primary" download>Ücretsiz İndir ↓</a>
             <a href="#" class="btn btn-secondary">Discord'a Katıl ↗</a>
         </div>
 
